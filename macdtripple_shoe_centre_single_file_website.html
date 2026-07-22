@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MacDTripple Shoe Centre</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171b22;
+      --panel-2: #1d2330;
+      --text: #f4f7fb;
+      --muted: #b9c2d0;
+      --line: rgba(255,255,255,.08);
+      --accent: #ff6a00;
+      --accent-2: #ff9a3c;
+      --good: #2ecc71;
+      --danger: #ff5c5c;
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,106,0,.14), transparent 35%),
+        linear-gradient(180deg, #0b0d11 0%, #0f1115 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(15,17,21,.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 16px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; min-width: 0;
+    }
+    .logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+      box-shadow: 0 10px 25px rgba(255,106,0,.35);
+      flex: none;
+    }
+    .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.1; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+
+    .navlinks { display: flex; gap: 18px; color: var(--muted); }
+    .navlinks a:hover { color: #fff; }
+    .navactions { display: flex; gap: 10px; align-items: center; }
+
+    .searchbar {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      padding: 10px 12px; border-radius: 999px;
+      min-width: min(380px, 45vw);
+    }
+    .searchbar input {
+      background: transparent; border: 0; outline: 0; color: var(--text); width: 100%;
+    }
+    .iconbtn {
+      border: 0; cursor: pointer; color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 999px;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .iconbtn:hover { transform: translateY(-1px); background: rgba(255,255,255,.1); }
+    .cartbtn {
+      position: relative;
+    }
+    .badge {
+      position: absolute; top: -7px; right: -6px;
+      min-width: 20px; height: 20px; padding: 0 6px;
+      border-radius: 999px; background: var(--accent); color: white;
+      font-size: .75rem; display: grid; place-items: center; font-weight: 700;
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: stretch;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-main {
+      padding: 34px;
+      min-height: 420px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,.65), rgba(0,0,0,.15)),
+        url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      width: fit-content;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,106,0,.14); color: #ffd0b3;
+      border: 1px solid rgba(255,106,0,.28); font-size: .9rem;
+    }
+    .hero h2 {
+      margin: 16px 0 12px; font-size: clamp(2.2rem, 4vw, 4.3rem); line-height: .95;
+      max-width: 10ch;
+    }
+    .hero p {
+      margin: 0; max-width: 56ch; color: #eef2f8; font-size: 1.02rem; line-height: 1.6;
+    }
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;
+    }
+    .btn {
+      border: 0; cursor: pointer;
+      padding: 14px 18px; border-radius: 14px; font-weight: 700;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
+    .btn-ghost { background: rgba(255,255,255,.08); color: white; border: 1px solid var(--line); }
+
+    .hero-side {
+      padding: 24px; display: grid; gap: 16px;
+    }
+    .stat {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line); border-radius: 22px; padding: 18px;
+    }
+    .stat strong { display: block; font-size: 1.35rem; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .mini-banner {
+      border-radius: 22px; overflow: hidden; min-height: 184px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.6)),
+        url('https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex; align-items: end; padding: 18px;
+      border: 1px solid var(--line);
+    }
+    .mini-banner div { max-width: 24ch; }
+    .mini-banner h3 { margin: 0 0 8px; }
+    .mini-banner p { margin: 0; color: #eef2f8; font-size: .95rem; }
+
+    .section { padding: 22px 0 8px; }
+    .section-head {
+      display: flex; justify-content: space-between; gap: 14px; align-items: end;
+      margin-bottom: 16px;
+    }
+    .section-head h3 { margin: 0; font-size: 1.5rem; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); }
+
+    .chips {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 10px 14px; border-radius: 999px; cursor: pointer;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .chip:hover { transform: translateY(-1px); }
+    .chip.active { background: rgba(255,106,0,.16); border-color: rgba(255,106,0,.35); }
+
+    .toolbar {
+      margin: 18px 0 20px;
+      display: grid; grid-template-columns: 1fr auto auto; gap: 12px;
+    }
+    .field, .select {
+      width: 100%; background: rgba(255,255,255,.05); color: var(--text);
+      border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; outline: 0;
+    }
+    .select { cursor: pointer; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+      display: flex; flex-direction: column;
+    }
+    .card-img {
+      position: relative; aspect-ratio: 1.1 / 1;
+      overflow: hidden;
+      background: #111;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .tag {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 7px 10px; border-radius: 999px; font-size: .78rem;
+    }
+    .card-body { padding: 16px; display: grid; gap: 10px; }
+    .card-body h4 { margin: 0; font-size: 1.02rem; }
+    .meta { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .price { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .old { color: var(--muted); text-decoration: line-through; font-size: .88rem; margin-left: 6px; }
+    .card-actions { display: flex; gap: 10px; }
+    .smallbtn {
+      flex: 1; border: 0; cursor: pointer; padding: 12px 14px; border-radius: 14px; font-weight: 700;
+    }
+    .buy { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
+    .ghost { background: rgba(255,255,255,.08); color: white; border: 1px solid var(--line); }
+
+    .highlight {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin: 22px 0 30px;
+    }
+    .highlight .box {
+      background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+    }
+    .highlight h4 { margin: 0 0 8px; }
+    .highlight p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .checkout {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px;
+      margin-top: 18px;
+    }
+    .panel {
+      background: rgba(255,255,255,.05); border: 1px solid var(--line);
+      border-radius: 24px; padding: 20px;
+    }
+    .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .formgrid .full { grid-column: 1 / -1; }
+    .textarea { min-height: 110px; resize: vertical; }
+    .summary-line {
+      display: flex; justify-content: space-between; gap: 10px; margin: 10px 0;
+      color: var(--muted);
+    }
+    .summary-total {
+      display: flex; justify-content: space-between; gap: 10px; margin-top: 14px;
+      padding-top: 14px; border-top: 1px solid var(--line); font-weight: 800; font-size: 1.08rem;
+    }
+    .paynote { margin-top: 12px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+    .footer {
+      margin-top: 34px; padding: 28px 0 40px; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 18px;
+    }
+    .footer h4 { color: var(--text); margin: 0 0 12px; }
+    .footer p { margin: 0; line-height: 1.6; }
+    .footer a { color: #fff; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: -420px; width: min(420px, 94vw); height: 100vh;
+      background: #121620; border-left: 1px solid var(--line); box-shadow: -20px 0 50px rgba(0,0,0,.4);
+      z-index: 80; transition: right .28s ease; display: flex; flex-direction: column;
+    }
+    .cart-drawer.open { right: 0; }
+    .drawer-head, .drawer-foot {
+      padding: 18px; border-bottom: 1px solid var(--line);
+    }
+    .drawer-foot { border-bottom: 0; border-top: 1px solid var(--line); margin-top: auto; }
+    .cart-list { padding: 10px 18px; overflow: auto; display: grid; gap: 12px; }
+    .cart-item {
+      display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: center;
+      background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 18px; padding: 10px;
+    }
+    .cart-item img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; }
+    .cart-item h5 { margin: 0 0 4px; font-size: .98rem; }
+    .cart-item p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .qty {
+      display: inline-flex; gap: 8px; align-items: center; margin-top: 8px;
+    }
+    .qty button {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(255,255,255,.05); color: white; cursor: pointer;
+    }
+    .remove {
+      background: transparent; color: var(--danger); border: 0; cursor: pointer; font-weight: 700;
+    }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 70;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(120%);
+      background: rgba(18,22,32,.95); border: 1px solid var(--line);
+      color: #fff; padding: 14px 16px; border-radius: 14px; z-index: 90;
+      transition: transform .25s ease; box-shadow: var(--shadow);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .muted { color: var(--muted); }
+    .spacer { height: 8px; }
+
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-grid, .checkout, .footer-grid, .highlight { grid-template-columns: 1fr; }
+      .searchbar { min-width: 0; width: 100%; }
+      .nav { flex-wrap: wrap; }
+      .navlinks { order: 3; width: 100%; justify-content: space-between; }
+      .toolbar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 20px, 1200px); }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-main { min-height: 360px; padding: 22px; }
+      .hero h2 { max-width: 12ch; }
+      .formgrid { grid-template-columns: 1fr; }
+      .navlinks { gap: 10px; font-size: .92rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .card-actions { flex-direction: column; }
+      .navlinks { display: none; }
+      .brand p { display: none; }
+      .searchbar { order: 4; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>MacDTripple Shoe Centre</h1>
+          <p>Timberland • ASICS • Oxford • Sandals • Canvas • Gentle Shoes</p>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="navactions">
+        <div class="searchbar" title="Search products">
+          <span>🔎</span>
+          <input id="searchInput" type="text" placeholder="Search Timberland, ASICS, sandals..." />
+        </div>
+        <button class="iconbtn cartbtn" id="openCartBtn">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card hero-main">
+          <div>
+            <div class="eyebrow">Premium shoes for every step</div>
+            <h2>Walk in style with MacDTripple Shoe Centre</h2>
+            <p>
+              Discover quality shoes for work, school, casual wear, outdoor adventures, and special occasions.
+              Shop Timberland, ASICS, Oxford shoes, sandals, canvas shoes, and gentle classics in one place.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#shop">Shop Now</a>
+              <a class="btn btn-ghost" href="#checkout">Go to Checkout</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card hero-side">
+          <div class="stat">
+            <strong>Free order support</strong>
+            <span>Customers can browse, add to cart, and place orders easily from phone or computer.</span>
+          </div>
+          <div class="stat">
+            <strong>Quality & comfort</strong>
+            <span>Selected styles for long-lasting comfort, sharp looks, and everyday use.</span>
+          </div>
+          <div class="mini-banner">
+            <div>
+              <h3>New arrivals weekly</h3>
+              <p>Fresh stock for men, women, and kids — all in one modern store.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Shop by category</h3>
+          <p>Tap a category to filter the products below.</p>
+        </div>
+      </div>
+      <div class="chips" id="categoryChips"></div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Featured products</h3>
+          <p>These products can be purchased directly using the cart and checkout section.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="field" id="filterInput" type="text" placeholder="Filter by name, brand, or style..." />
+        <select class="select" id="sortSelect">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+        <button class="iconbtn" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="highlight">
+        <div class="box">
+          <h4>Easy purchase</h4>
+          <p>Add shoes to the cart, review your order, and fill the checkout form to place an order.</p>
+        </div>
+        <div class="box">
+          <h4>Built for business</h4>
+          <p>Designed like a real online shop for MacDTripple Shoe Centre with clear product pricing.</p>
+        </div>
+        <div class="box">
+          <h4>Mobile friendly</h4>
+          <p>Works smoothly on phones, tablets, and computers with a clean premium style.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout" class="section">
+      <div class="section-head">
+        <div>
+          <h3>Checkout</h3>
+          <p>Enter your details and confirm your order.</p>
+        </div>
+      </div>
+
+      <div class="checkout">
+        <div class="panel">
+          <h4 style="margin-top:0;">Customer details</h4>
+          <div class="formgrid">
+            <input class="field" id="fullName" placeholder="Full name" />
+            <input class="field" id="phone" placeholder="Phone number" />
+            <input class="field full" id="email" placeholder="Email address" />
+            <input class="field full" id="address" placeholder="Delivery address" />
+            <textarea class="field textarea full" id="notes" placeholder="Order notes (size, color, preferred contact time)"></textarea>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+          <p class="paynote">
+            Payment can be connected later to Mobile Money, card payment, or cash on delivery.
+            This version lets customers purchase by sending the order through the website.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h4 style="margin-top:0;">Order summary</h4>
+          <div id="summaryItems"></div>
+          <div class="summary-line"><span>Subtotal</span><span id="subTotal">UGX 0</span></div>
+          <div class="summary-line"><span>Delivery</span><span id="deliveryFee">UGX 0</span></div>
+          <div class="summary-total"><span>Total</span><span id="grandTotal">UGX 0</span></div>
+          <p class="paynote">Your cart updates automatically when products are added or removed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="footer">
+      <div class="footer-grid">
+        <div>
+          <h4>MacDTripple Shoe Centre</h4>
+          <p>
+            A modern shoe store for Timberland, ASICS, Oxford shoes, sandals, canvas shoes,
+            and other gentle footwear.
+          </p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>📍 Kampala, Uganda</p>
+          <p>📞 +256 708184179</p>
+          <p>📧 macdtripple@gmail.com</p>
+        </div>
+        <div>
+          <h4>Store links</h4>
+          <p><a href="#shop">Shop products</a></p>
+          <p><a href="#checkout">Checkout</a></p>
+          <p><a href="#categories">Categories</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <div class="row">
+        <div>
+          <h3 style="margin:0;">Your Cart</h3>
+          <div class="muted" id="cartSubtitle">0 items</div>
+        </div>
+        <button class="iconbtn" id="closeCartBtn">✕</button>
+      </div>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="drawer-foot">
+      <div class="summary-line"><span>Total</span><span id="cartTotal">UGX 0</span></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Timberland Classic Boot', category: 'Boots', brand: 'Timberland', price: 320000, oldPrice: 380000, img: 'https://images.unsplash.com/photo-1520639888712-838f0d7f93f1?auto=format&fit=crop&w=900&q=80', desc: 'Rugged, durable, and stylish for outdoor wear.' },
+      { id: 2, name: 'ASICS Gel Runner', category: 'Sneakers', brand: 'ASICS', price: 280000, oldPrice: 330000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80', desc: 'Comfortable running shoe with a sporty look.' },
+      { id: 3, name: 'Oxford Formal Leather', category: 'Oxford', brand: 'Oxford', price: 210000, oldPrice: 250000, img: 'https://images.unsplash.com/photo-1605733160314-4fc7aac81f62?auto=format&fit=crop&w=900&q=80', desc: 'Sharp formal shoe for office and events.' },
+      { id: 4, name: 'Men Sandal Comfort', category: 'Sandals', brand: 'Gentle', price: 120000, oldPrice: 150000, img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=80', desc: 'Lightweight and breathable for daily use.' },
+      { id: 5, name: 'Canvas Street Low', category: 'Canvas', brand: 'Canvas', price: 140000, oldPrice: 170000, img: 'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=900&q=80', desc: 'Casual canvas shoes for everyday style.' },
+      { id: 6, name: 'Dr Martin Style Boot', category: 'Gentle Shoes', brand: 'Dr Martin', price: 345000, oldPrice: 390000, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80', desc: 'Classic bold look with a premium finish.' },
+      { id: 7, name: 'Kids School Canvas', category: 'Canvas', brand: 'Kids', price: 90000, oldPrice: 110000, img: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=80', desc: 'Affordable and durable for school wear.' },
+      { id: 8, name: 'Ladies Fashion Sandal', category: 'Sandals', brand: 'Gentle', price: 130000, oldPrice: 160000, img: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=80', desc: 'Elegant look for casual and outing wear.' },
+      { id: 9, name: 'Sport Flex Runner', category: 'Sneakers', brand: 'ASICS', price: 265000, oldPrice: 300000, img: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=80', desc: 'Breathable support for running and gym.' },
+      { id: 10, name: 'Office Oxford Shine', category: 'Oxford', brand: 'Oxford', price: 225000, oldPrice: 260000, img: 'https://images.unsplash.com/photo-1614252369475-531eba1407e1?auto=format&fit=crop&w=900&q=80', desc: 'Polished formal style for business looks.' },
+      { id: 11, name: 'Trail Timber Boot', category: 'Boots', brand: 'Timberland', price: 335000, oldPrice: 385000, img: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=900&q=80', desc: 'Tough boot for travel and rough ground.' },
+      { id: 12, name: 'Premium Gentle Loafer', category: 'Gentle Shoes', brand: 'Gentle', price: 195000, oldPrice: 230000, img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80', desc: 'Simple, classy and comfortable for smart wear.' }
+    ];
+
+    const categories = ['All', 'Boots', 'Sneakers', 'Oxford', 'Sandals', 'Canvas', 'Gentle Shoes'];
+
+    const els = {
+      productGrid: document.getElementById('productGrid'),
+      categoryChips: document.getElementById('categoryChips'),
+      filterInput: document.getElementById('filterInput'),
+      searchInput: document.getElementById('searchInput'),
+      sortSelect: document.getElementById('sortSelect'),
+      resetBtn: document.getElementById('resetBtn'),
+      cartCount: document.getElementById('cartCount'),
+      cartDrawer: document.getElementById('cartDrawer'),
+      openCartBtn: document.getElementById('openCartBtn'),
+      closeCartBtn: document.getElementById('closeCartBtn'),
+      overlay: document.getElementById('overlay'),
+      cartList: document.getElementById('cartList'),
+      cartSubtitle: document.getElementById('cartSubtitle'),
+      cartTotal: document.getElementById('cartTotal'),
+      summaryItems: document.getElementById('summaryItems'),
+      subTotal: document.getElementById('subTotal'),
+      deliveryFee: document.getElementById('deliveryFee'),
+      grandTotal: document.getElementById('grandTotal'),
+      placeOrderBtn: document.getElementById('placeOrderBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    let activeCategory = 'All';
+    let cart = JSON.parse(localStorage.getItem('msc_cart') || '[]');
+
+    const formatUGX = n => 'UGX ' + n.toLocaleString();
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+    }
+
+    function saveCart() {
+      localStorage.setItem('msc_cart', JSON.stringify(cart));
+      renderCart();
+      renderSummary();
+    }
+
+    function getFilteredProducts() {
+      const searchValue = (els.filterInput.value || els.searchInput.value || '').trim().toLowerCase();
+      let items = products.filter(p => {
+        const matchCategory = activeCategory === 'All' || p.category === activeCategory;
+        const matchSearch = !searchValue || [p.name, p.brand, p.category, p.desc].join(' ').toLowerCase().includes(searchValue);
+        return matchCategory && matchSearch;
+      });
+
+      const sortValue = els.sortSelect.value;
+      if (sortValue === 'low') items.sort((a, b) => a.price - b.price);
+      if (sortValue === 'high') items.sort((a, b) => b.price - a.price);
+      if (sortValue === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+      return items;
+    }
+
+    function renderCategories() {
+      els.categoryChips.innerHTML = categories.map(cat => `
+        <button class="chip ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>
+      `).join('');
+
+      els.categoryChips.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const items = getFilteredProducts();
+      els.productGrid.innerHTML = items.map(p => `
+        <article class="card">
+          <div class="card-img">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="tag">${p.category}</div>
+          </div>
+          <div class="card-body">
+            <h4>${p.name}</h4>
+            <div class="meta">${p.brand} • ${p.desc}</div>
+            <div class="row">
+              <div>
+                <span class="price">${formatUGX(p.price)}</span>
+                <span class="old">${formatUGX(p.oldPrice)}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="smallbtn buy" onclick="addToCart(${p.id})">Add to Cart</button>
+              <button class="smallbtn ghost" onclick="quickBuy(${p.id})">Buy Now</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (!items.length) {
+        els.productGrid.innerHTML = `
+          <div class="panel" style="grid-column:1/-1; text-align:center;">
+            <h3 style="margin-top:0;">No products found</h3>
+            <p class="muted">Try a different search term or category.</p>
+          </div>
+        `;
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      saveCart();
+      showToast(`${product.name} added to cart`);
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(item => item.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      els.cartCount.textContent = count;
+      els.cartSubtitle.textContent = `${count} item${count === 1 ? '' : 's'}`;
+      els.cartTotal.textContent = formatUGX(total);
+
+      if (!cart.length) {
+        els.cartList.innerHTML = `<div class="panel" style="text-align:center; margin:8px;">Cart is empty</div>`;
+        return;
+      }
+
+      els.cartList.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}">
+          <div>
+            <h5>${item.name}</h5>
+            <p>${formatUGX(item.price)} • ${item.brand}</p>
+            <div class="qty">
+              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function renderSummary() {
+      if (!cart.length) {
+        els.summaryItems.innerHTML = `<p class="muted">No items in cart yet.</p>`;
+      } else {
+        els.summaryItems.innerHTML = cart.map(item => `
+          <div class="summary-line"><span>${item.name} × ${item.qty}</span><span>${formatUGX(item.price * item.qty)}</span></div>
+        `).join('');
+      }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const delivery = subtotal > 0 ? 10000 : 0;
+      const total = subtotal + delivery;
+      els.subTotal.textContent = formatUGX(subtotal);
+      els.deliveryFee.textContent = formatUGX(delivery);
+      els.grandTotal.textContent = formatUGX(total);
+    }
+
+    function openCart() {
+      els.cartDrawer.classList.add('open');
+      els.overlay.classList.add('show');
+    }
+    function closeCart() {
+      els.cartDrawer.classList.remove('open');
+      els.overlay.classList.remove('show');
+    }
+
+    function quickBuy(id) {
+      addToCart(id);
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function placeOrder() {
+      if (!cart.length) {
+        showToast('Your cart is empty');
+        return;
+      }
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      if (!name || !phone || !email || !address) {
+        showToast('Fill in name, phone, email, and address');
+        return;
+      }
+
+      const items = cart.map(item => `${item.name} x${item.qty}`).join(', ');
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0) + (cart.length ? 10000 : 0);
+      const message = `Order placed for ${name}. Items: ${items}. Total: ${formatUGX(total)}.`;
+      showToast('Order submitted successfully');
+      alert(message + '\n\nThank you for shopping at MacDTripple Shoe Centre!');
+      cart = [];
+      saveCart();
+      document.querySelectorAll('#fullName, #phone, #email, #address, #notes').forEach(el => el.value = '');
+      closeCart();
+    }
+
+    function bindEvents() {
+      els.filterInput.addEventListener('input', renderProducts);
+      els.searchInput.addEventListener('input', () => {
+        els.filterInput.value = els.searchInput.value;
+        renderProducts();
+      });
+      els.sortSelect.addEventListener('change', renderProducts);
+      els.resetBtn.addEventListener('click', () => {
+        activeCategory = 'All';
+        els.filterInput.value = '';
+        els.searchInput.value = '';
+        els.sortSelect.value = 'featured';
+        renderCategories();
+        renderProducts();
+      });
+      els.openCartBtn.addEventListener('click', openCart);
+      els.closeCartBtn.addEventListener('click', closeCart);
+      els.overlay.addEventListener('click', closeCart);
+      els.placeOrderBtn.addEventListener('click', placeOrder);
+    }
+
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+    window.changeQty = changeQty;
+    window.quickBuy = quickBuy;
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+    renderSummary();
+    bindEvents();
+  </script>
+</body>
+</html>
